@@ -63,7 +63,7 @@ data:
         return;
       }
       res.writeHead(404); res.end('Not found');
-    }).listen(3000, () => console.log('Canvas UI on :3000'));
+    }).listen(3003, () => console.log('Canvas UI on :3003'));
 
   index.html: |
     <!DOCTYPE html>
@@ -254,7 +254,7 @@ spec:
           image: node:18-alpine
           command: ["node", "/app/server.js"]
           ports:
-            - containerPort: 3000
+            - containerPort: 3003
           volumeMounts:
             - name: server-code
               mountPath: /app
@@ -268,7 +268,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /
-              port: 3000
+              port: 3003
             initialDelaySeconds: 5
             periodSeconds: 5
       volumes:
@@ -290,6 +290,6 @@ spec:
     app: canvas-ui
   ports:
     - name: http
-      port: 3000
-      targetPort: 3000
-      nodePort: 30300
+      port: 3003
+      targetPort: 3003
+      nodePort: 30303

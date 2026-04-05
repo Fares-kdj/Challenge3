@@ -337,7 +337,7 @@ kubectl get svc -n "${COMPONENTS_NAMESPACE}" --no-headers 2>/dev/null \
 echo ""
 echo -n "  Waiting for NodePorts to respond"
 for i in $(seq 1 30); do
-  C1=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 2>/dev/null || echo "000")
+  C1=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3003 2>/dev/null || echo "000")
   C2=$(curl -s -o /dev/null -w "%{http_code}" \
     http://localhost:8081/tmf-api/productCatalogManagement/v4/catalog 2>/dev/null || echo "000")
   if [ "$C1" = "200" ] && [ "$C2" = "200" ]; then
@@ -353,7 +353,7 @@ echo -e "${GREEN}═════════════════════
 echo -e "${GREEN}  ✅  ODA Canvas is UP and READY!${NC}"
 echo -e "${GREEN}════════════════════════════════════════════════════════════${NC}"
 echo ""
-echo -e "  🌐 Canvas UI            → ${CYAN}http://localhost:3000${NC}"
+echo -e "  🌐 Canvas UI            → ${CYAN}http://localhost:3003${NC}"
 echo -e "  🔌 ProductCatalog API   → ${CYAN}http://localhost:8081/tmf-api/productCatalogManagement/v4${NC}"
 echo -e "  🔌 PartyManagement API  → ${CYAN}http://localhost:8082/tmf-api/partyManagement/v4${NC}"
 echo ""

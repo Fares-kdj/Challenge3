@@ -30,7 +30,7 @@ kubectl get components -n canvas
 
 ### Step 1: Open the Canvas Dashboard
 
-1. Open **http://localhost:3000** in your browser
+1. Open **http://localhost:3003** in your browser
 2. You will land on the **ODA Canvas Overview** page
 3. Locate the **component list** in the left panel — you should see `productcatalog` and `partymanagement`
 
@@ -456,7 +456,7 @@ kubectl rollout restart deployment -n components
 - [ ] All Canvas pods in `Running` state (`kubectl get pods -n canvas`)
 - [ ] 2 ODA Components in `Complete` status (`kubectl get components -n canvas`)
 - [ ] 2+ APIs registered in Canvas (`kubectl get apiv1 -n canvas`)
-- [ ] Canvas UI accessible at http://localhost:3000
+- [ ] Canvas UI accessible at http://localhost:3003
 - [ ] TMF620 API returns HTTP 200 (`curl localhost:8081/...`)
 - [ ] TMF632 API returns HTTP 200 (`curl localhost:8082/...`)
 - [ ] ProductOffering created via REST (with `id` in response)

@@ -58,7 +58,7 @@ Once the environment is started, open your browser:
 
 | Interface | URL | Description |
 |---|---|---|
-| ODA Canvas UI | http://localhost:3000 | Visual component dashboard |
+| ODA Canvas UI | http://localhost:3003 | Visual component dashboard |
 | ProductCatalog API | http://localhost:8081/tmf-api/productCatalogManagement/v4 | TMF620 REST API |
 | PartyManagement API | http://localhost:8082/tmf-api/partyManagement/v4 | TMF632 REST API |
 
@@ -127,7 +127,7 @@ kubectl logs deployment/canvas-oda-component-operator -n canvas
 
 ### Port already in use
 ```bash
-sudo lsof -i :3000
+sudo lsof -i :3003
 sudo lsof -i :8081
 sudo lsof -i :8082
 sudo kill -9 <PID>
@@ -196,9 +196,9 @@ challenge3-oda/
 - [ ] kubectl installed (`kubectl version --client`)
 - [ ] Helm installed (`helm version`)
 - [ ] At least 4 GB of RAM available (`free -h`)
-- [ ] Ports 3000, 8081, 8082 free
+- [ ] Ports 3003, 8081, 8082 free
 - [ ] Environment started (`./start-oda.sh`)
 - [ ] All 8 tests passed (`./test-oda.sh`)
-- [ ] Canvas UI accessible at http://localhost:3000
+- [ ] Canvas UI accessible at http://localhost:3003
 
 **🎉 You are ready for the ODA Canvas Challenge!**

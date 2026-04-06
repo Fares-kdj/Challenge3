@@ -29,7 +29,7 @@ read -rp "Choose [1/2/3]: " CHOICE
 case "$CHOICE" in
   1)
     echo -e "${YELLOW}Scaling down ODA component deployments...${NC}"
-    kubectl scale deployment --all --replicas=0 -n components 2>/dev/null || true
+    kubectl scale deployment --all --replicas=0 -n canvas 2>/dev/null || true
     kubectl scale deployment canvas-ui --replicas=0 -n canvas 2>/dev/null || true
     echo -e "${GREEN}  ✓ All deployments scaled to 0. NodePort services still defined.${NC}"
     echo -e "  Scale back up with: ${YELLOW}./start-oda.sh${NC}"

@@ -13,7 +13,7 @@ nodes:
   - role: control-plane
     # Port mappings so we can access services from the host
     extraPortMappings:
-      - containerPort: 30003
+      - containerPort: 30303
         hostPort: 3003
         protocol: TCP
       - containerPort: 30081

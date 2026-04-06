@@ -137,14 +137,14 @@ sudo kill -9 <PID>
 ```bash
 # Verify services are NodePort
 kubectl get svc -n canvas
-kubectl get svc -n components
+kubectl get svc -n canvas
 
 # Check pods are running
 kubectl get pods -n canvas
-kubectl get pods -n components
+kubectl get pods -n canvas
 
 # If pods are down, restart them
-kubectl rollout restart deployment -n components
+kubectl rollout restart deployment -n canvas
 ```
 
 ### Not enough memory

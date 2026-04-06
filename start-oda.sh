@@ -282,6 +282,7 @@ echo -e "${GREEN}  ✓ Webhook ready with SAN certificate.${NC}"
 echo ""
 echo -e "${YELLOW}[7/8] Deploying ODA Components...${NC}"
 
+
 kubectl create namespace "${COMPONENTS_NAMESPACE}" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 
 echo "  → Deploying Deployments, Services and ConfigMaps..."

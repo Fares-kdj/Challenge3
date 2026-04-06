@@ -428,7 +428,7 @@ kubectl describe component productcatalog -n canvas
 ```bash
 # Port-forwards may have died — reapply
 # Restart deployments (NodePort stays up as long as pods run)
-kubectl rollout restart deployment -n components
+kubectl rollout restart deployment -n canvas
 ```
 
 ### Full reset

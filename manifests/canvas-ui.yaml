@@ -47,19 +47,19 @@ data:
         return;
       }
       if (pathname.startsWith('/proxy/620')) {
-        proxyFetch('http://productcatalog-api.canvas.svc.cluster.local:8080' + pathname.replace('/proxy/620', ''), res);
+        proxyFetch('http://productcatalog-api.components.svc.cluster.local:8080' + pathname.replace('/proxy/620', ''), res);
         return;
       }
       if (pathname.startsWith('/proxy/632')) {
-        proxyFetch('http://partymanagement-api.canvas.svc.cluster.local:8080' + pathname.replace('/proxy/632', ''), res);
+        proxyFetch('http://partymanagement-api.components.svc.cluster.local:8080' + pathname.replace('/proxy/632', ''), res);
         return;
       }
       if (pathname === '/proxy/components') {
-        proxyFetch('https://kubernetes.default.svc/apis/oda.tmforum.org/v1beta2/namespaces/canvas/components', res);
+        proxyFetch('https://kubernetes.default.svc/apis/oda.tmforum.org/v1beta3/namespaces/components/components', res);
         return;
       }
       if (pathname === '/proxy/exposedapis') {
-        proxyFetch('https://kubernetes.default.svc/apis/oda.tmforum.org/v1beta2/namespaces/canvas/exposedapis', res);
+        proxyFetch('https://kubernetes.default.svc/apis/oda.tmforum.org/v1beta3/namespaces/components/exposedapis', res);
         return;
       }
       res.writeHead(404); res.end('Not found');
@@ -213,8 +213,8 @@ metadata:
   name: canvas-ui-reader
 rules:
   - apiGroups: ["oda.tmforum.org"]
-    resources: ["components", "exposedapis"]
-    verbs: ["get", "list"]
+    resources: ["components", "exposedapis", "apis"]
+    verbs: ["get", "list", "watch"]
 
 ---
 apiVersion: rbac.authorization.k8s.io/v1
